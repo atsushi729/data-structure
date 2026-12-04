@@ -43,10 +43,8 @@ class DetectSquaresV2:
 
 
 class TestDetectSquares(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.detect_squares = DetectSquares()
-        cls.test_cases = [
+    def setUp(self):
+        self.test_cases = [
             (
                 [
                     ("add", [3, 10]),
@@ -84,25 +82,17 @@ class TestDetectSquares(unittest.TestCase):
         ]
 
     def test_detect_squares(self):
-        for operations, expected in self.test_cases:
-            with self.subTest(operations=operations, expected=expected):
-                ds = DetectSquares()  # Create a new instance for each test case
-                results = []
-                for op, point in operations:
-                    if op == "add":
-                        results.append(ds.add(point))
-                    elif op == "count":
-                        results.append(ds.count(point))
-                self.assertEqual(results, expected)
+        implementations = [DetectSquares, DetectSquaresV2]
 
-    def test_count_squares_v2(self):
-        for operations, expected in self.test_cases:
-            with self.subTest(operations=operations, expected=expected):
-                cs = DetectSquaresV2()
-                results = []
-                for op, point in operations:
-                    if op == "add":
-                        results.append(cs.add(point))
-                    elif op == "count":
-                        results.append(cs.count(point))
-                self.assertEqual(results, expected)
+        for cls in implementations:
+            for operations, expected in self.test_cases:
+                with self.subTest(
+                        implementation=cls.__name__,
+                        operations=operations,
+                ):
+                    ds = cls()
+                    results = [
+                        getattr(ds, op)(point)
+                        for op, point in operations
+                    ]
+                    self.assertEqual(results, expected)
