@@ -60,6 +60,10 @@ class TestSolution(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.solution = Solution()
+        cls.methods = [
+            cls.solution.get_order,
+            cls.solution.get_order_v2,
+        ]
         cls.test_cases = [
             (
                 [[1, 2], [2, 4], [3, 2], [4, 1]],
@@ -72,17 +76,14 @@ class TestSolution(unittest.TestCase):
         ]
 
     def test_get_order(self):
-        for tasks, expected in self.test_cases:
-            with self.subTest(tasks=tasks, expected=expected):
-                self.assertEqual(
-                    self.solution.get_order(deepcopy(tasks)),
-                    expected,
-                )
-
-    def test_get_order_v2(self):
-        for tasks, expected in self.test_cases:
-            with self.subTest(tasks=tasks, expected=expected):
-                self.assertEqual(
-                    self.solution.get_order_v2(deepcopy(tasks)),
-                    expected,
-                )
+        for method in self.methods:
+            for tasks, expected in self.test_cases:
+                with self.subTest(
+                        method=method.__name__,
+                        tasks=tasks,
+                        expected=expected,
+                ):
+                    self.assertEqual(
+                        method(deepcopy(tasks)),
+                        expected,
+                    )
