@@ -8,13 +8,8 @@ class FixedWindowRateLimiter:
         self.windows = {}
 
     def allow_request(self, user_id: str) -> bool:
-        current_window = int(
-            time.monotonic() // self.window_size
-        )
-
-        window, count = self.windows.get(
-            user_id, (current_window, 0)
-        )
+        current_window = int(time.monotonic() // self.window_size)
+        window, count = self.windows.get(user_id, (current_window, 0))
 
         if window != current_window:
             window = current_window
