@@ -23,6 +23,5 @@ limiter = FixedInterval(rate=2)
 start = time.monotonic()
 
 for i in range(5):
-    print(time.monotonic())
     limiter.acquire()
     print(i, round(time.monotonic() - start, 3))
